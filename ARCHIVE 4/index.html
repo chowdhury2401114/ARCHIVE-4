@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LearnSphere V4 - Live API Knowledge Search</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<header class="hero">
+  <nav>
+    <div class="logo">LearnSphere V4</div>
+    <div class="nav">
+      <a href="#live">Live APIs</a>
+      <a href="#results">Results</a>
+      <a href="#api">Data API</a>
+    </div>
+  </nav>
+
+  <div class="hero-body">
+    <h1>Search local catalog + live public APIs.</h1>
+    <p>Connected to Open Library, Google Books, Wikipedia, and Gutendex/Project Gutenberg-style public-domain search.</p>
+
+    <div class="search-box" id="live">
+      <input id="searchInput" placeholder="Search: Hibbeler, Plato, calculus, thermodynamics, Jane Austen..."/>
+      <button onclick="searchAll()">Search All</button>
+    </div>
+
+    <div class="source-toggles">
+      <label><input type="checkbox" id="useLocal" checked> Local Catalog</label>
+      <label><input type="checkbox" id="useOpenLibrary" checked> Open Library</label>
+      <label><input type="checkbox" id="useGoogleBooks" checked> Google Books</label>
+      <label><input type="checkbox" id="useWikipedia" checked> Wikipedia</label>
+      <label><input type="checkbox" id="useGutenberg" checked> Public Domain</label>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="stats">
+    <div><b>4</b><span>Live source connectors</span></div>
+    <div><b>Legal-first</b><span>No pirated PDF hosting</span></div>
+    <div><b>API-ready</b><span>Static + live data</span></div>
+  </section>
+
+  <section class="section">
+    <h2>API Status</h2>
+    <div id="status" class="status-box">Ready.</div>
+  </section>
+
+  <section class="section ai-panel">
+    <h2>AI-style Answer</h2>
+    <div id="aiAnswer" class="answer-box">Search something to generate a combined answer.</div>
+  </section>
+
+  <section class="section" id="results">
+    <h2>Combined Results</h2>
+    <p class="muted">Results are grouped from local catalog and public APIs. Some APIs may fail in browser because of quota, CORS, or network restrictions.</p>
+    <div id="cards" class="grid"></div>
+  </section>
+
+  <section class="section">
+    <h2>Knowledge Graph</h2>
+    <p class="muted">Related terms from selected result.</p>
+    <div id="graphArea" class="graph-area"></div>
+  </section>
+
+  <section class="section api-box" id="api">
+    <h2>Local public data dump</h2>
+    <p>The seed catalog is still available as a JSON dump:</p>
+    <pre>GET /api/catalog.json</pre>
+    <p><a href="api/catalog.json" target="_blank">Open api/catalog.json</a></p>
+  </section>
+</main>
+
+<footer>
+  <p>LearnSphere V4 — live public API prototype.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
